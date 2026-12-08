@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} — {{ brand }}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0fae6e"/><stop offset="1" stop-color="#45e08a"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="17" fill="url(#lg)"/>
+        <path d="M20 24v-5h9M44 24v-5h-9M20 40v5h9M44 40v5h-9"
+              stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M28 25.5l13 6.5-13 6.5z" fill="#fff"/>
+      </svg>
+      <span class="wordmark">Save<b>Frame</b></span>
+    </a>
+    <a class="back-link" href="/">← Back to downloader</a>
+  </div>
+</header>
+
+<main class="wrap legal-page">
+  <span class="kicker">Legal</span>
+  <h1>{{ page.title }}</h1>
+  <p class="lede">{{ page.intro }}</p>
+
+  {% for heading, paragraphs in page.sections %}
+  <section>
+    <h2>{{ heading }}</h2>
+    {% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}
+  </section>
+  {% endfor %}
+
+  <p class="updated">Last updated: December 2026</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span>{{ brand }}</span>
+    </div>
+    <div class="footer-links">
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/dmca">Copyright</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

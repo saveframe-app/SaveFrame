@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: saveframe
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8080"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_FILESIZE
+        value: 1G
+      - key: MAX_CONCURRENT_JOBS
+        value: "2"
+      - key: MAX_JOBS_PER_IP
+        value: "1"
+      - key: RATE_DOWNLOAD_LIMIT
+        value: "6"
+      - key: COOKIES_B64
+        sync: false
